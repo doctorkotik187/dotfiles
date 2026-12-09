@@ -53,7 +53,7 @@ init = [
     clang gcc gcc-c++ make cmake ninja-build pkgconf-pkg-config \
     openssl-devel libffi-devel sqlite-devel readline-devel bzip2-devel xz-devel zlib-ng-compat-devel \
     podman shadow-utils socat nmap-ncat nftables \
-    patch zstd pv \
+    patch zstd pv chrony \
     strace gdb tcpdump bind-utils file tree lsof psmisc iotop-c \
     tig rlwrap \
     && dnf clean all
@@ -61,6 +61,7 @@ init = [
 
   # Hostname & user identity
   "ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime && echo 'LANG=en_US.UTF-8' > /etc/locale.conf && echo 'smolbaby' > /etc/hostname && (hostname smolbaby 2>/dev/null || true)",
+  "chronyd -q 'server pool.ntp.org iburst' || true",
   "id -u dk >/dev/null 2>&1 || useradd -M -s /bin/bash -u 1000 dk && cp -n /etc/skel/.bash* /home/dk/ 2>/dev/null || true && echo 'dk ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/dk && chown dk:dk /home/dk /home/dk/.bash* 2>/dev/null || true",
 
   # Rootless Podman & network permissions

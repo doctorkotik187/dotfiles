@@ -18,6 +18,7 @@ require("lazy").setup({
 	spec = {
 		-- LazyVim base
 		{ "LazyVim/LazyVim", import = "lazyvim.plugins" },
+		{ "nvim-mini/mini.pairs", enabled = false },
 
 		-- Language packs
 		{ import = "lazyvim.plugins.extras.lang.clojure" },
