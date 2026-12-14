@@ -1,12 +1,15 @@
 # Tool: mise (https://mise.jdx.dev/) — Dev tool version manager and environment organizer
 
 [settings]
-jobs = 6                         # parallel downloads and installs
-auto_install = false             # never auto install missing tools (mostly for bashrc activate)
-self_update.auto = true          # automatically keep mise binary up to date
-history.enabled = false          # intentional manual git commits for dotfiles
-minimum_release_age = "3d"       # quarantine new releases
-system_packages.ostree = "layer" # layer host packages via rpm-ostree on Fedora Silverblue
+history.enabled = false           # intentional manual git commits for dotfiles
+jobs = 6                          # parallel downloads and installs
+auto_install = false              # never auto install missing tools (mostly for bashrc activate)
+self_update.auto = true           # automatically keep mise binary up to date
+minimum_release_age = "3d"        # quarantine new releases
+upgrade.prune_after = "7h"        # prune replaced versions (default: 24h)
+prune.forget_unused_after = "22d" # forget unused project configs (default: 90d)
+cache_prune_age = "7d"            # sweep unused cache files (default: 30d)
+system_packages.ostree = "layer"  # layer host packages via rpm-ostree on Fedora Silverblue
 
 [vars]
 name = { prompt = "Git author name", required = true }
@@ -77,11 +80,10 @@ yt-a = "yt-dlp -f 250 -x --audio-format opus --restrict-filenames"
 description = "Machine bootstrap post-install hook"
 run = [
   "soar apply -y",
-  "soar update",
   "nvim --headless '+Lazy! sync' +qa",
   "mise skills sync --dir ~/.omp/agent/skills --prune",
   "touch ~/.config/fnox/config.local.toml",
-  "getnf -i 'AdwaitaMono,FantasqueSansMono,GeistMono,JetBrainsMono'",
+  "getnf -i 'AdwaitaMono,FantasqueSansMono,GeistMono,JetBrainsMono,Monaspace'",
 ]
 
 [tasks."smolvm:shell"]
@@ -358,18 +360,18 @@ lua = "latest"                 # runtime so small it fits inside a game engine's
 lua-language-server = "latest" # lua language server
 stylua = "latest"              # lua code formatter
 
-# Java & Kotlin & Android ----------------------------------
+# Java & Kotlin --------------------------------------------
 java = "lts"                  # runtime, bring your own 40 lines of boilerplate
 maven = "latest"              # build automation and dependency manager for jvm
 gradle = "latest"             # build automation system for jvm
 google-java-format = "latest" # java code formatter
 kotlin = "latest"             # modern expressive language targeting jvm and android
 ktlint = "latest"             # kotlin linter and formatter
-android-sdk = "latest"        # sdkmanager, avdmanager, cmdline-tools
 
-# Flutter --------------------------------------------------
-flutter = "latest"    # multi-platform ui toolkit by google
-fluttergen = "latest" # flutter code generator
+# Flutter & Android -----------------------------------------
+flutter = "latest"     # multi-platform ui toolkit by google
+fluttergen = "latest"  # flutter code generator
+android-sdk = "latest" # sdkmanager, avdmanager, cmdline-tools
 
 # Clojure --------------------------------------------------
 clojure = "latest"                                                                                    # goat
