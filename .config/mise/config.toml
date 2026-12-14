@@ -12,7 +12,8 @@ system_packages.ostree = "layer" # layer host packages via rpm-ostree on Fedora 
 name = { prompt = "Git author name", required = true }
 email = { prompt = "Git email", required = true }
 
-font = { default = "JetBrainsMono Nerd Font Mono" }
+font = { default = "AdwaitaMono Nerd Font Mono" }
+font_size = { default = 10 }
 theme = { default = "rose-pine" }
 
 omp_model_slow = { default = "UNCONFIGURED" }
@@ -80,7 +81,7 @@ run = [
   "nvim --headless '+Lazy! sync' +qa",
   "mise skills sync --dir ~/.omp/agent/skills --prune",
   "touch ~/.config/fnox/config.local.toml",
-  "getnf -i 'GeistMono,JetBrainsMono,FantasqueSansMono,DepartureMono'",
+  "getnf -i 'AdwaitaMono,FantasqueSansMono,GeistMono,JetBrainsMono'",
 ]
 
 [tasks."smolvm:shell"]
