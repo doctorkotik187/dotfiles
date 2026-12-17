@@ -84,6 +84,9 @@ require("lazy").setup({
 
 -- Options
 vim.opt.relativenumber = false
+vim.g["conjure#log#hud#width"] = 0.7
+vim.g["conjure#log#hud#height"] = 0.7
+vim.g["conjure#log#hud#border"] = "rounded"
 
 -- Filetypes
 vim.filetype.add({ extension = { hy = "hy" } })
